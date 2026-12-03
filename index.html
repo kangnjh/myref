@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>MyRef</title>
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icon-192.png">
+<meta name="theme-color" content="#4338ca">
+<style>
+  html, body { margin: 0; height: 100%; background: #f2f5fa; font-family: sans-serif; }
+  iframe { position: fixed; inset: 0; width: 100%; height: 100%; border: 0; }
+  #help { display: none; padding: 24px; font-size: 17px; line-height: 1.6; color: #222; }
+  #help a { display: block; margin-top: 16px; padding: 14px; text-align: center; background: #4338ca; color: #fff; border-radius: 10px; text-decoration: none; }
+</style>
+</head>
+<body>
+<!-- MyRef 웹앱(앱스 스크립트)을 이 화면 안에 통째로 담아 보여 줌 -->
+<iframe id="app" allow="clipboard-read; clipboard-write"></iframe>
+<div id="help">
+  MyRef 화면이 뜨지 않으면 구글 로그인이 풀렸을 수 있습니다.<br>
+  아래 단추로 크롬에서 한 번 열어 로그인한 뒤, 이 앱을 다시 여세요.
+  <a id="open" target="_blank">크롬에서 MyRef 열기</a>
+</div>
+<script>
+  // ▼ MyRef 웹앱 주소 (…/exec 로 끝나는 주소)
+  const APP = '여기에_웹앱_주소';
+
+  const f = document.getElementById('app');
+  f.src = APP;
+  document.getElementById('open').href = APP;
+  // 15초 안에 안 뜨면 도움말을 보여 줌
+  let ok = false;
+  f.addEventListener('load', () => { ok = true; });
+  setTimeout(() => { if (!ok) { f.style.display = 'none'; document.getElementById('help').style.display = 'block'; } }, 15000);
+
+  if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js');
+</script>
+</body>
+</html>
